@@ -18,6 +18,16 @@ DEFAULT_SOURCE = Path("/Applications/WeChat.app")
 DEFAULT_TARGET = Path("~/Applications/WeChat-2.app").expanduser()
 DEFAULT_BUNDLE_ID = "com.tencent.xin2"
 DEFAULT_LANGUAGES = ["zh-Hans", "en"]
+SPARKLE_STRIP_KEYS = ("SUFeedURL",)
+SPARKLE_DISABLE_KEYS = (
+    "SUEnableAutomaticChecks",
+    "SUAutomaticallyUpdate",
+    "SUEnableInstallerLauncherService",
+)
+SPARKLE_DEFAULT_DISABLE_KEYS = (
+    "SUEnableAutomaticChecks",
+    "SUAutomaticallyUpdate",
+)
 
 
 def run(args: list[str], *, check: bool = True, capture: bool = False) -> subprocess.CompletedProcess:
@@ -98,6 +108,43 @@ def set_bundle_id(app: Path, new_id: str) -> None:
     write_plist(info_path, info)
 
 
+def container_prefs_plist(bundle: str, *, containers_root: Path | None = None) -> Path:
+    root = containers_root if containers_root is not None else Path("~/Library/Containers").expanduser()
+    return root / bundle / "Data" / "Library" / "Preferences" / f"{bundle}.plist"
+
+
+def disable_sparkle_info_plist(app: Path) -> None:
+    """Strip Sparkle feed URL and disable automatic updater keys in Info.plist."""
+    info_path = plist_path(app)
+    info = read_plist(info_path)
+    for key in SPARKLE_STRIP_KEYS:
+        info.pop(key, None)
+    for key in SPARKLE_DISABLE_KEYS:
+        info[key] = False
+    write_plist(info_path, info)
+
+
+def disable_sparkle_defaults(bundle: str, *, containers_root: Path | None = None) -> Path | None:
+    """Disable Sparkle auto-update in container prefs (if initialized) and user defaults."""
+    prefs = container_prefs_plist(bundle, containers_root=containers_root)
+    if containers_root is not None:
+        if not prefs.parent.is_dir():
+            return None
+        data = read_plist(prefs) if prefs.is_file() else {}
+        for key in SPARKLE_DEFAULT_DISABLE_KEYS:
+            data[key] = False
+        write_plist(prefs, data)
+        return prefs
+
+    for key in SPARKLE_DEFAULT_DISABLE_KEYS:
+        run(["defaults", "write", bundle, key, "-bool", "false"])
+    if prefs.parent.is_dir():
+        for key in SPARKLE_DEFAULT_DISABLE_KEYS:
+            run(["defaults", "write", str(prefs), key, "-bool", "false"])
+        return prefs
+    return None
+
+
 def remove_icon_name(app: Path) -> None:
     for info_path in [plist_path(app), plist_path(embedded_app(app))]:
         if info_path.exists():
@@ -174,7 +221,9 @@ def status(source: Path, target: Path) -> None:
 def create(source: Path, target: Path, new_bundle_id: str, languages: list[str]) -> None:
     copy_app(source, target)
     set_bundle_id(target, new_bundle_id)
+    disable_sparkle_info_plist(target)
     set_language(new_bundle_id, languages)
+    disable_sparkle_defaults(new_bundle_id)
     remove_icon_name(target)
     codesign(target)
     register_and_refresh(target)
@@ -185,7 +234,9 @@ def repair(target: Path, new_bundle_id: str, languages: list[str]) -> None:
     if not target.exists():
         raise SystemExit(f"Target app not found: {target}")
     set_bundle_id(target, new_bundle_id)
+    disable_sparkle_info_plist(target)
     set_language(new_bundle_id, languages)
+    disable_sparkle_defaults(new_bundle_id)
     remove_icon_name(target)
     codesign(target)
     register_and_refresh(target)
