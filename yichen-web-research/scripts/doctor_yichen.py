@@ -911,7 +911,10 @@ def main() -> None:
         "global_search_ready": sogou_search_ready,
         "known_url_adapter_ready": wechat_ready,
         "login_required": False,
-        "account_history_route": "yichen-wechat-mp-batch-exporter",
+        "account_history_route": None,
+        "single_article_skill": "yichen-wechat-reader",
+        "batch_options_guide": "https://yichen.ai/products/skills/wechat-archive/",
+        "batch_requires_user_choice": True,
     }
     print(json.dumps(channels, ensure_ascii=False, indent=2))
 

@@ -43,24 +43,14 @@ This repository references and adapts ideas/workflows from external projects.
 
 - Upstream: https://github.com/wechat-article/wechat-article-exporter
 - License: MIT
-- Usage in this repo (`yichen-wechat-mp-batch-exporter`):
-  - Referenced workflow for WeChat Official Account search, history sync, multi-format export, and enhanced metric/comment export.
-  - The skill points users to their own local or hosted `wechat-article-exporter` instance instead of vendoring upstream code.
-- What was copied:
-  - No upstream source code is vendored in this repository.
-  - The public skill only includes local wrapper scripts, runbooks, output schemas, safety gates, and attribution links.
+- Earlier versions of `yichen-wechat-mp-batch-exporter` referenced the hosted exporter for history sync and downloads. Its [hosted service closed](https://github.com/wechat-article/wechat-article-exporter#readme). The collection now distributes a [pinned copy](./scripts/reader.lock.json) of [yichen-wechat-reader](https://github.com/mcncarl/yichen-wechat-reader) for one public link at a time. See its [source and attribution](./yichen-wechat-reader/THIRD_PARTY_NOTICES.md). No upstream source is bundled.
 
 ## 5) wechat-article/wxdown-service
 
 - Upstream: https://github.com/wechat-article/wxdown-service
 - Documentation: https://docs.mptext.top/advanced/wxdown-service
 - License: MIT, according to the upstream documentation footer.
-- Usage in this repo (`yichen-wechat-mp-batch-exporter`):
-  - Referenced the credential-capture workflow needed for read counts, likes, shares, comments, and replies.
-  - The skill requires explicit user confirmation before any certificate, proxy, credential, or WeChat desktop step.
-- What was copied:
-  - No upstream source code is vendored in this repository.
-  - `start_wxdown_service.py` only starts a user-provided local checkout path and does not modify system proxy settings.
+- Earlier versions referenced this service for interaction metrics. The compatibility entry `start_wxdown_service.py` only reports retirement. No upstream source is bundled.
 
 ## 6) sudoHG/codex-grok-search
 
@@ -155,17 +145,7 @@ This repository references and adapts ideas/workflows from external projects.
   - Users must identify the runtime's distributor and check its applicable license, service terms, redistribution rights, and version-specific notices before installation or use.
   - This repository's license and this notice are not a license grant for the external CLI.
 
-## 13) Poly Haven CC0 REST API & Optional External 3D Services (`yichen-worldforge-3d`)
-
-- Dependency type: public CC0 REST API (`https://api.polyhaven.com`) and optional user-configured external 3D generation APIs/CLIs (Tencent Cloud Hunyuan 3D, Tripo3D, Meshy, Scenario MCP, self-hosted local OSS endpoints), plus architectural workflow inspirations from public MIT-licensed 3D agent skill ecosystems (`scenario-labs/skills`, `EL4CTEO/blender-skills`, `CloudAI-X/threejs-skills`).
-- What is included:
-  - `yichen-worldforge-3d` is independently implemented from scratch in pure Python standard library and Blender `bpy`.
-  - No upstream third-party source code, GPL-licensed code, paid credentials, private aggregator plugins, or downloaded CC0 asset binaries are vendored in this repository.
-- Provenance, license, and terms:
-  - Assets fetched at runtime from Poly Haven are governed by Poly Haven's CC0 1.0 Public Domain dedication.
-  - Optional external 3D generation APIs/CLIs remain subject to their respective providers' service terms, pricing, and rate limits.
-
-## 14) utelle/SQLite3MultipleCiphers
+## 13) utelle/SQLite3MultipleCiphers
 
 - Upstream: https://github.com/utelle/SQLite3MultipleCiphers
 - Pinned commit: `7a7f16a5270e0157db43c8c3cfcf6088e11f72b1`
@@ -180,7 +160,7 @@ This repository references and adapts ideas/workflows from external projects.
 - The third-party-derived KDF retains the upstream MIT notice; surrounding
   project licensing is unchanged.
 
-## 15) Offline SQLCipher 4 & Protobuf Reader (`yichen-qq-local-vault`)
+## 14) Offline SQLCipher 4 & Protobuf Reader (`yichen-qq-local-vault`)
 
 - Dependency type: optional user-installed Python runtime package `pycryptodome` (BSD-2-Clause / Public Domain) for AES-256-CBC decryption.
 - What is included:
@@ -193,7 +173,7 @@ This repository references and adapts ideas/workflows from external projects.
 - The upstream projects listed above retain their original licenses and copyrights.
 - Upstream licenses and notices should be preserved when redistributing derived works.
 - `yichen-wechat-local-vault` adapts Mac technical approaches from `wx-favorites-report` and includes selected MIT-licensed Windows source adaptations from `TANGandXUE/wcdb-key-tool` and `freanocank/wechat-decrypt`. Pinned commits, reviewed source hashes, retained license texts, and the exact adaptation scope are recorded in [Windows acquisition provenance](./yichen-wechat-local-vault/references/windows-live/PROVENANCE.md). Existing snapshot provenance remains in [Windows snapshot provenance](./yichen-wechat-local-vault/references/windows-snapshot/PROVENANCE.md).
-- `yichen-wechat-mp-batch-exporter` references workflows from `wechat-article-exporter` and `wxdown-service`, but does not include their source code, credentials, cached browser data, or downloaded article archives.
+- `yichen-wechat-mp-batch-exporter` historically referenced `wechat-article-exporter` and `wxdown-service` and does not include their source code, credentials, cached browser data, or downloaded article archives.
 - `yichen-x-article-draft-uploader` references workflow and Markdown parsing ideas from `wshuyi/x-article-publisher-skill`; it stores no real credentials in source control and writes exported X cookies only to a private local file with restricted permissions.
 - The broader skill packaging conventions reference public Claude skill community practices, including JimLiu/baoyu-skills.
 - `yichen-grok-consult` references the public isolation pattern from `sudoHG/codex-grok-search`, but includes an independently implemented MCP server and deterministic verification layer.

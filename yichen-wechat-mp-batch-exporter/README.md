@@ -1,72 +1,20 @@
-# WeChat MP Batch Exporter
+# 公众号阅读器已迁移
 
-Batch-oriented workflow for WeChat Official Account article archives.
+**[前往独立仓库 yichen-wechat-reader](https://github.com/mcncarl/yichen-wechat-reader)** · [在合集内查看同一版本](../yichen-wechat-reader/README.md)
 
-It helps an agent:
+用 `$yichen-wechat-reader` 读取一篇公开文章或图文消息，按需保存为 Markdown 并下载配图。个人非商业使用免费。独立仓库和合集任选一个安装即可。旧目录保留给原有链接和离线工具，不再注册为 Skill。
 
-- Download known `mp.weixin.qq.com` article URLs as Markdown, JSON, text, or HTML.
-- Export a public account's history list through `wechat-article-exporter`.
-- Distinguish `publish_groups`, `expanded_url_items`, and `original_articles`.
-- Prepare enhanced archives that can include read counts, likes, shares, comments, and replies when fresh user-owned credentials are available.
+## 处理已导出的历史清单
 
-## Privacy Boundary
-
-This public skill does not include credentials, cookies, QR secrets, article archives, downloaded bodies, local account data, or private paths.
-
-The scripts are intentionally conservative:
-
-- `doctor.py` is read-only.
-- `download_urls.py` only downloads known public article URLs through the configured exporter API.
-- `start_wxdown_service.py` starts a local helper only when explicitly run and does not change system proxy settings.
-- Any QR login, certificate trust, proxy change, or WeChat desktop action must be confirmed and performed by the user.
-
-Never commit output archives, `credentials.json`, cookies, auth-key values, `pass_ticket`, `uin`, tokens, QR login secrets, or private account data.
-
-## Local Setup
-
-For known URL body downloads, no local upstream checkout is required:
+在当前目录下运行以下命令，把 `history.json` 换成本地已有的 JSON 数组文件，输出请选择新的目录。它只整理本地数据，分别统计发布批次、文章和原创数。详见[统计口径和输出文件](references/output-schema.md)。
 
 ```bash
-python3 scripts/download_urls.py "https://mp.weixin.qq.com/s/..."
+python3 -IB scripts/analyze_history.py --history-json ./history.json --output-dir ./analysis
 ```
 
-For account history, install or self-host `wechat-article/wechat-article-exporter`, then point the skill at it:
+## 按账号整理或接入程序
 
-```bash
-export WECHAT_ARTICLE_EXPORTER_DIR=/path/to/wechat-article-exporter
-python3 scripts/doctor.py --exporter-path "$WECHAT_ARTICLE_EXPORTER_DIR" --check-network
-```
+- 在自己的 Mac 上按授权范围整理历史文章，可[咨询本地版买断](https://yichen.ai/products/skills/wechat-archive/)。
+- 在程序里查询文章、近期列表或评论，可[查看 SocialBatchAPI 接口范围](https://socialbatchapi.com/zh/wechat-mp-api)并[预估用量](https://socialbatchapi.com/zh/docs/quote)。近期列表不保证涵盖全部历史。
 
-For read counts and comments, install `wechat-article/wxdown-service` and start it only after the user confirms the credential-capture workflow:
-
-```bash
-export WXDOWN_SERVICE_DIR=/path/to/wxdown-service
-python3 scripts/start_wxdown_service.py --wxdown-dir "$WXDOWN_SERVICE_DIR" --dry-run
-```
-
-## Output
-
-History analysis writes:
-
-- `history.summary.json`
-- `history.summary.md`
-- `history.dedup.json`
-- `history.dedup.csv`
-- `urls.all.txt`
-- `history.original.json`
-- `history.original.csv`
-- `urls.original.txt`
-
-Known URL downloads write:
-
-- `index.csv`
-- `errors.json`
-- `articles/*`
-
-## Safety Notes
-
-- Do not operate WeChat UI from the agent.
-- Do not bypass login, paywalls, deleted articles, private content, or platform permission checks.
-- Downloaded article content belongs to the original authors or rights holders; do not republish or redistribute without permission.
-- Do not guarantee read/comment metrics without fresh user-owned credentials.
-- Do not leave system proxy settings changed after a credential-capture workflow.
+旧脚本 `download_urls.py` 已停止下载。`--batch` 只显示以上两种选择，`--mode buyout` 和 `--mode api` 只显示相应说明。它不会打开清单、提交任务或消费积分。[迁移说明](references/exporter-workflow.md) · [使用边界](references/manual-gates.md)
