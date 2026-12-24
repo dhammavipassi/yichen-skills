@@ -2,25 +2,40 @@
 
 English · [中文](./README.zh.md)　|　[Website guides](https://yichen.ai/en/skills/) · [Installation](#installation) · [License](#license)
 
-**14 standalone skills and one Codex plugin** for creators and developers using Claude Code, Codex and other compatible agents. Start with [search](./yichen-unified-search/README.md) for a topic, [archive](./yichen-content-archive/SKILL.md) for a link you already have, or [research](./yichen-web-research/README.md) to compare claims across sources.
+**9 standalone skills and one Codex plugin** for creators and developers using Claude Code, Codex and other compatible agents. For research, start with [Yichen Research](https://github.com/mcncarl/yichen-research-skill). This collection includes four optional companions and tools for WeChat, WeCom, QQ, WeChat articles and writing.
 
 > For personal learning, research and non-commercial personal use. Commercial use requires prior written permission. See the [license](./LICENSE).
 
 ## Choose a skill
 
-**Need a CSV or report from public social posts and comments?** Start with [Yichen Research](https://github.com/mcncarl/yichen-research-skill), a separate MIT project for 16 platforms. Analyze a CSV locally first. For new public data, check [supported actions](https://socialbatchapi.com/docs/skill) and [pricing](https://socialbatchapi.com/s/skills-readme-en), then confirm the scope and spending limit before any paid request. Never upload private chat data.
+### Research
 
-For an open-ended question with conflicting sources, choose `yichen-web-research` below. Neither workflow requires the other.
+[Yichen Research](https://github.com/mcncarl/yichen-research-skill) is a separate open-source project under the MIT license. Give it a topic, a brand, a company or an account. It finds real posts and comments on 16 platforms, including TikTok, Reddit, Xiaohongshu and Douyin, looks up market data such as competitor prices, financial reports and industry reports, and writes a research report with links to the original posts. Use it to look for business opportunities, research an investment, get the background on a product, see how people feel about a brand or find topics to write about.
 
-### Search, archiving and transcription
+It also looks up accounts and trends, and reads the text of public posts on WeChat, X and Weibo.
 
-| Task | Skill | Result |
+```bash
+npx skills add mcncarl/yichen-research-skill
+```
+
+When public sources fall short, check [supported actions](https://socialbatchapi.com/docs/skill) and [pricing](https://socialbatchapi.com/s/skills-readme-en), then confirm the scope and spending limit before any paid request. Never upload private chat data.
+
+### Companions for Research
+
+Install any of the four companions separately as needed. Research works without them. The [collection license](./LICENSE) allows free personal, non-commercial use of these companions. Commercial use, including internal business operations and client work, requires prior written permission.
+
+| Task | Install | Result |
 | --- | --- | --- |
-| Find sources by keyword | [`yichen-unified-search`](./yichen-unified-search/README.md) | Candidate links, source details and coverage gaps across the web, AI news and social platforms. |
-| Save selected pages, articles or media | [`yichen-content-archive`](./yichen-content-archive/SKILL.md) | Text, downloaded media or a local archive of approved targets. Includes Douyin and Xiaohongshu support. |
-| Export your bookmarks | [`yichen-bookmarks-export`](./yichen-bookmarks-export/README.md) | Links from Xiaohongshu, Douyin or X after explicit permission for this task. Downloads require a separate request. |
-| Transcribe a local recording or video | [`yichen-asr`](./yichen-asr/SKILL.md) | Text, timestamps or subtitles depending on the engine. Supports local Whisper, Doubao and separately configured Step executors. |
-| Compare evidence and write a report | [`yichen-web-research`](./yichen-web-research/README.md) | Combines the four tools above as needed, checks claims against original sources and flags disagreements or missing evidence. |
+| Save public links in a local library | [`yichen-content-archive`](./yichen-content-archive/SKILL.md) | Saves publicly accessible text, images or videos from 10 platforms without logging in. Skips duplicates, fills gaps and searches saved content locally. |
+| Export your bookmarks | [`yichen-bookmarks-export`](./yichen-bookmarks-export/README.en.md) | Turns your own Douyin favorites, Xiaohongshu favorites or X bookmarks into a list of links, in the browser you are signed in to. You name the platform each time. Read-only, no downloads. Content Archive can save what the list points to. |
+| Transcribe a recording or video | [`yichen-asr`](./yichen-asr/SKILL.md) | Text, timestamps or subtitles depending on the engine. Supports local Whisper, Doubao and separately configured Step executors. Content Archive can invoke Whisper or StepFun on request. |
+| Search X with your own Grok account | [`yichen-grok-consult`](./plugins/yichen-grok-consult/README.md) plugin | Off by default. It searches only when you ask for Grok by name, and can also give a second opinion. Research disables Grok X search in `--commercial` mode. |
+
+**To keep your favorites together with their content, one install is enough.** The [standalone Content Archive](https://github.com/mcncarl/yichen-content-archive) exports your favorites, saves what they point to and searches it, so you can skip the first two companions above. It has the same name as the one in this collection and replaces it. A library you already have keeps working.
+
+```bash
+npx skills add mcncarl/yichen-content-archive
+```
 
 ### WeChat, WeCom and QQ
 
@@ -28,19 +43,17 @@ For an open-ended question with conflicting sources, choose `yichen-web-research
 | --- | --- | --- |
 | Find your chats, Favorites and Moments | [`yichen-wechat-local-vault`](./yichen-wechat-local-vault/README.md) | Covers data already synced to your computer. Supports macOS, [Windows](./yichen-wechat-local-vault/references/windows-live.md) and [offline snapshots](./yichen-wechat-local-vault/references/windows-snapshot.md). |
 | Look up WeCom messages and attachments | [`yichen-wecom-local-vault`](./yichen-wecom-local-vault/SKILL.md) | Read-only queries against authorized local WeCom 5.x snapshots on macOS. |
-| Manage WeCom documents, tasks and meetings | [`yichen-wecom-operations`](./yichen-wecom-operations/README.md) | Uses the official CLI with your organization's permissions. Checks targets before writes and never sends messages. |
-| Prepare a second copy of WeChat on Mac | [`yichen-mac-wechat-dual-open`](./yichen-mac-wechat-dual-open/SKILL.md) | You open the copy yourself. The agent never launches or controls WeChat. |
 | Search local QQ chats | [`yichen-qq-local-vault`](./yichen-qq-local-vault/README.md) | Read-only access to local macOS NTQQ data. |
 
 ### WeChat article research and archiving
 
-**Read one public WeChat article and save Markdown with images.** Install [`yichen-wechat-reader`](https://github.com/mcncarl/yichen-wechat-reader) or use the [same skill in this collection](./yichen-wechat-reader/README.en.md). You only need one copy. Personal, non-commercial use is free. No login or API key is required. The reader accepts one link at a time and does not import lists or enumerate account history.
+**Read one public WeChat article and save Markdown with images.** Install [`yichen-wechat-reader`](https://github.com/mcncarl/yichen-wechat-reader) or use the [same skill in this collection](./yichen-wechat-reader/README.en.md). You only need one copy. Personal, non-commercial use is free. No login or API key is required. For a list of links, use `archive.py save --from links.txt` in [Content Archive](./yichen-content-archive/SKILL.md). Neither one enumerates account history.
 
 ```bash
 npx skills add mcncarl/yichen-wechat-reader --skill yichen-wechat-reader
 ```
 
-Already have a history JSON file? [Count publication groups, articles and originals offline](./yichen-wechat-mp-batch-exporter/references/output-schema.md). For account archiving or API integration, compare the options below.
+For account archiving or API integration, compare the options below.
 
 | Bulk option | Best for | Next step |
 | --- | --- | --- |
@@ -55,27 +68,40 @@ Each option is independent. Existing TradeWinds access continues. The free reade
 | --- | --- | --- |
 | Save Markdown as an X Articles draft | [`x-article-draft-uploader`](./yichen-x-article-draft-uploader/README.md) | Supports covers, inline images and tables. Saves drafts only. Follow the pinned installation instructions. |
 | Share local memory across agents | [`yichen-agent-memory`](./yichen-agent-memory/SKILL.md) | Uses [Mote](https://github.com/mcncarl/Mote) to manage Markdown records and search indexes. |
-| ChatGPT Research & Code Collaboration | [`yichen-chatgpt`](./yichen-chatgpt/README.md) | Use ChatGPT Pro for web research, planning and review. Research needs no code tunnel. For code review, supply a [read-only runtime](./yichen-chatgpt/references/setup.md). Codex edits and tests locally. |
 
 ## Installation
 
-With the Skills CLI, list the available skills first. The second command installs unified search as an example. Substitute a different skill name from the tables to install it instead.
+The first command lists every skill. The second installs the WeChat article reader as an example. Substitute another skill name from the tables to install it instead.
 
 ```bash
 npx skills add mcncarl/yichen-skills --list
-npx skills add mcncarl/yichen-skills --skill yichen-unified-search
+npx skills add mcncarl/yichen-skills --skill yichen-wechat-reader
 ```
 
-Open a fresh session and try “Use `$yichen-unified-search` to find public sources on AI coding tools from the last week. Include original links and dates. Skip downloads.” If the skill does not load, check the client's active skills folder and the `name` in `SKILL.md`. External services, accounts and paid quotas require separate setup.
+Open a fresh session, paste a public WeChat article link and say “Use `$yichen-wechat-reader` to save this article as Markdown with its images.” If the skill does not load, check the client's active skills folder and the `name` in `SKILL.md`. External services, accounts and paid quotas require separate setup.
 
-- **Full research workflow.** Keep the research coordinator and its four companion skills side by side as described in the [setup guide](./yichen-web-research/README.md#安装与首次使用). Configure only the services your task needs.
 - **X Articles drafts.** The folder is `yichen-x-article-draft-uploader` and the install name is `x-article-draft-uploader`. Follow the [pinned instructions](./yichen-x-article-draft-uploader/README.md#安装) for `x-article-draft-uploader-v1.0.1`.
-- **Grok plugin.** [`yichen-grok-consult`](./plugins/yichen-grok-consult/README.md) lets Codex search public X posts or ask Grok for a second opinion. Set up the Grok CLI as described in the plugin guide, then install via the included marketplace.
+- **Grok plugin.** [`yichen-grok-consult`](./plugins/yichen-grok-consult/README.md) lets Codex ask Grok for a second opinion, or search public X posts when you request Grok by name. Set up the Grok CLI as described in the plugin guide, then install via the included marketplace.
 
 ```bash
 codex plugin marketplace add mcncarl/yichen-skills --ref main
 codex plugin add yichen-grok-consult@yichen-skills
 ```
+
+<details>
+<summary>Where earlier entries went</summary>
+
+The collection was consolidated in December 2026. Installed copies keep working but receive no updates. The old code stays available at commit [`31d1ae1`](https://github.com/mcncarl/yichen-skills/tree/31d1ae11ce5435a132784884ff7d3cb978f72160).
+
+| Earlier entry | Use now |
+| --- | --- |
+| `yichen-unified-search` | [Yichen Research](https://github.com/mcncarl/yichen-research-skill) for social platforms. Your agent's own search for ordinary web pages. The upstream [`aihot`](https://github.com/KKKKhazix/khazix-skills) skill for AI HOT |
+| Saving originals from WeChat, X, Weibo and Bilibili | [`yichen-content-archive`](./yichen-content-archive/SKILL.md) accepts a public link or a text file of links |
+| `yichen-wechat-mp-batch-exporter` | [`yichen-wechat-reader`](https://github.com/mcncarl/yichen-wechat-reader) for one article, or the [local edition](https://yichen.ai/en/products/skills/wechat-archive/) for account archives |
+| `yichen-web-research` | Yichen Research |
+| `yichen-chatgpt`, `yichen-mac-wechat-dual-open`, `yichen-wecom-operations` | No longer maintained |
+
+</details>
 
 ## Data and permissions
 
@@ -83,25 +109,19 @@ Use only data you own or have permission to access. Check search results and AI 
 
 - Public search, access to private collections, external uploads and writes each require appropriate permission. Respect access controls, CAPTCHAs, rate limits, service terms, privacy policies and applicable laws.
 - Search terms and selected public URLs go to the chosen service. Confirm that you may upload media before using cloud transcription. For sensitive recordings, consider [local Whisper](./yichen-asr/references/providers.md).
-- Grok requests go to xAI. The repository excludes private runtimes, account settings and session data for the Codex and ChatGPT workflow.
+- The plugin sends a search query to xAI, using your Grok quota, only when you ask for Grok by name for that search. Ordinary X searches never enable it.
 
 <details>
-<summary>What each search service receives</summary>
+<summary>What each feature sends, and to whom</summary>
 
-Search text is sent to the backend selected for that route. Do not place passwords, cookies, personal data, confidential business information, or private URLs in a search query.
-When a selected service requires an API or OAuth credential, that credential is sent only to that service according to its protocol; the adapters do not include credential values in candidate output or persist them in this repository.
+Do not place passwords, cookies, personal data, confidential business information or private URLs in a query or link. Research documents its own data flows in its repository.
 
-| Route | Data sent outside the local process | Recipient and boundary |
+| Feature | Data that leaves your computer | Recipient and boundary |
 |---|---|---|
-| AI HOT | AI discovery terms plus optional category/date filters | AI HOT public API; generated summaries are discovery hints, not verified evidence |
-| AnySearch | General, batch, or vertical queries and parameters; a selected current candidate URL only when verification is explicitly requested | AnySearch; the short-lived candidate receipt and its signing secret stay local |
-| GitHub | A repository-search query; a configured `gh` credential may be used for GitHub API access | GitHub only; the command forces `--visibility public`, treats the query as a positional argument, and never returns private repositories |
-| Firecrawl | An explicitly supplied public site-map seed URL or selected signed AnySearch candidate URL, plus the Firecrawl API credential in the protocol `Authorization` header | Firecrawl only; no browser cookies, page actions, or custom page headers are sent. The adapter does not output or persist the credential. Scrape sets `storeInCache=false`; Map makes no cache-control claim, and neither route claims zero data retention |
-| Zhihu | A keyword query or explicit hot-list request; the separately installed runtime may authenticate from its Keychain state | Zhihu through a separately installed Open Platform CLI-compatible runtime; this repository does not include or independently verify that runtime, its credential, or private-account commands |
-| Weibo | A public keyword query | `m.weibo.cn` first with a temporary in-memory anonymous visitor session; only an access-gate failure permits one bounded OpenCLI fallback using the existing browser session. Cookie values do not enter adapter commands, results, or logs |
-| YouTube | A keyword/channel identifier and public search filters; when configured, the API key is sent in the Data API request URL | YouTube Data API or the public YouTube interface through `yt-dlp`; the adapter does not output or persist the key, and no media download occurs |
-| X Quick / Research | Each query generated for the requested bounded search; the Grok CLI uses its account OAuth credential with xAI | xAI through the official Grok CLI and native `x_search`; only explicit Grok quota exhaustion permits anonymous FxTwitter, while OpenCLI/xreach remain blocked unless explicitly authorized for the current task |
-| Xiaohongshu / Douyin public search | The requested public search term | The selected platform through bounded read-only OpenCLI browser-session reuse; no authorization is inherited for private collections or write actions |
+| Content Archive | Selected public links and requests for related media | The platform, its media servers, and the download networks the platform itself hands pictures and videos on to. FxTwitter sees which X posts are read. Archiving uses no login. |
+| Bookmark export | The requests that the favorites page you named makes itself while it is scrolled | Douyin, Xiaohongshu or X. The script only notes the links on the page. It sends nothing itself and reads no login details. The list stays on your computer. |
+| Cloud transcription | The audio file, title and hotwords | The provider you choose. The Volcengine (Doubao) route first uploads the file to your own storage bucket with public read access, so do not use it for sensitive recordings. Local Whisper uploads nothing |
+| Grok search on X | The public query for this request | xAI. Used on its own, the plugin falls back to anonymous FxTwitter only after an explicit quota error. OpenCLI and xreach need separate approval for the current task |
 
 </details>
 
@@ -148,38 +168,13 @@ The WeChat database decryption approach in `yichen-wechat-local-vault` is adapte
   - License: MIT
   - Specifically: the frida hook method for `CCKeyDerivationPBKDF` key extraction and SQLCipher 4 page-level decryption logic
 
-The WeChat dual-open method in `yichen-mac-wechat-dual-open` is based on:
-
-- [@koffuxu](https://x.com/koffuxu) — original tutorial (2026-04): [Mac 微信双开最完美方案](https://x.com/koffuxu/status/2043110831584690427)
-- [@MinLiBuilds](https://x.com/MinLiBuilds) — independent confirmation (2026-04)
-
 The isolated Grok Build search design in `yichen-grok-consult` was informed by:
 
 - [`sudoHG/codex-grok-search`](https://github.com/sudoHG/codex-grok-search) — MIT-licensed public reference; no source code is vendored here
 
-The X bookmark route in `yichen-bookmarks-export` calls:
-
-- [`afar1/fieldtheory-cli`](https://github.com/afar1/fieldtheory-cli) — MIT-licensed optional external runtime; no Field Theory source or binary is vendored here
-- The required `graphql-only` marker refers to a user-maintained modified build, not an official upstream release name; that build is not distributed by this repository
-
-`yichen-wecom-operations` calls the separately installed official WeCom CLI:
-
-- [`WeComTeam/wecom-cli`](https://github.com/WecomTeam/wecom-cli) — MIT-licensed external runtime; no upstream source, binary, Bot credential, or tenant data is vendored here
-- Local-image upload requires an optional user-provided helper exposing `doc +doc_upload_image`; that local extension is not distributed here or represented as an upstream feature
-
-The YouTube search/filter implementation in `yichen-unified-search` is derived in part from:
-
-- [`joeseesun/yt-search-download`](https://github.com/joeseesun/yt-search-download) by Joe Sun — MIT-licensed; the upstream copyright and full license text are preserved in `licenses/joeseesun-yt-search-download-LICENSE.txt`
-- Only the public search/filter behavior is adapted. This repository's adapter emits normalized discovery candidates and does not include the upstream download, subtitle, or media-extraction workflow
-
-The Zhihu route invokes a separately installed Zhihu Open Platform CLI-compatible runtime whose vendor provenance is not independently verified by this repository:
-
-- No Zhihu CLI source or binary is distributed in this repository, and this repository does not grant rights to that external executable
-- Users must identify the runtime's distributor and review its version-specific license and service terms before installing or using it
-
 See [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) for details.
 
-This project is not affiliated with, endorsed by, or sponsored by AI HOT, AnySearch, Firecrawl, Zhihu, Weibo, YouTube, Google, X, xAI, OpenAI, WeChat, Tencent, Xiaohongshu, Douyin, or Field Theory.
+This project has no affiliation with or endorsement from the platforms and upstream projects mentioned above.
 
 </details>
 
